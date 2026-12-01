@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Mundo Tuti Fruti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--mag:#A4036F;--blue:#1CA4B6;--yel:#FEC601;--lima:#C2EFB3;--melao:#3F4739;--pes:#F5D3C8;--bg:#FBF7F5;--ink:#3F4739;--mut:#82877d;--line:#EDE4E0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* topo */
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:900;font-size:22px;color:var(--mag);letter-spacing:.2px;line-height:1}
+.logo span{color:var(--mag)}
+.logo small{display:block;font-size:11px;font-weight:800;color:var(--blue);letter-spacing:1.2px;text-transform:uppercase;margin-top:4px}
+.tag{font-size:12px;font-weight:800;color:var(--melao);background:var(--lima);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.hero{margin:18px 0 6px;background:var(--mag);border-radius:22px;color:#fff;padding:26px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--yel);right:-60px;top:-75px}
+.hero::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:var(--blue);right:40px;bottom:-55px}
+.hero{padding-right:110px}
+.hero>div{position:relative;z-index:1;max-width:620px}
+.hero h1{margin:0;font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.15}
+.hero p{margin:8px 0 0;font-weight:600;font-size:15px;opacity:.92}
+/* filtros */
+.bar{position:sticky;top:0;z-index:20;background:rgba(251,247,245,.97);backdrop-filter:blur(8px);padding:12px 0 8px;border-bottom:1px solid transparent}
+.bar.stuck{border-bottom-color:var(--line)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 260px;position:relative;margin:0}
+.search input{width:100%;height:44px;padding:0 14px 0 40px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-weight:600;font-size:15px;background:#fff;outline:none;color:var(--ink)}
+.search input:focus{border-color:var(--blue)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.sel{display:flex;gap:8px}
+select{height:44px;padding:0 30px 0 12px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-weight:700;font-size:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233F4739' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center;color:var(--ink);-webkit-appearance:none;appearance:none;max-width:190px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--melao);border-color:var(--melao);color:#fff}
+@media(max-width:699px){.search{flex:0 0 100%}.sel{width:100%;overflow-x:auto;scrollbar-width:none}.sel::-webkit-scrollbar{display:none}select{flex:none;height:40px;font-size:13px}.hero{padding:20px 18px;margin-top:14px}.hero{padding-right:18px}.hero::before{width:70px;height:70px;right:-30px;top:-30px}.hero::after{display:none}.hero>div{max-width:none;padding-right:20px}.tag{display:none}}
+.info{display:flex;justify-content:space-between;align-items:center;padding:12px 0 2px;font-weight:700;color:var(--mut);font-size:14px}
+.clear{background:none;border:none;color:var(--mag);font:inherit;font-weight:800;cursor:pointer}
+/* grade */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:10px 0 24px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 8px 24px rgba(63,71,57,.10);transform:translateY(-2px)}
+.ph{aspect-ratio:1/1;background:#F6F2F0;position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
+.ph img.ok{opacity:1}
+.ph:has(img:not(.ok))::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.cb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.brand{font-size:10.5px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;color:var(--blue)}
+.nm{font-weight:700;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sz{font-size:12px;font-weight:700;color:var(--mut);line-height:1.35}
+.pr{font-weight:900;font-size:17px;color:var(--mag);margin-top:auto;padding-top:4px}
+.pr small{font-size:11px;font-weight:700;color:var(--mut)}
+.more{display:block;margin:0 auto 40px;padding:13px 30px;border-radius:12px;border:1.5px solid var(--mag);background:#fff;color:var(--mag);font:inherit;font-weight:900;font-size:15px;cursor:pointer}
+.more:hover{background:var(--mag);color:#fff}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--mut);font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 110px;line-height:1.6}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(40,45,36,.5);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+@media(min-width:700px){.ov{align-items:center}}
+.md{background:#fff;width:100%;max-width:500px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;position:relative}
+@media(min-width:700px){.md{border-radius:22px}}
+.md .ph{aspect-ratio:1/1;background:#fff}
+.x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:22px;line-height:1;cursor:pointer;z-index:2;color:var(--ink)}
+.mb{padding:16px 20px 22px}
+.mb h2{margin:4px 0 6px;font-size:20px;line-height:1.25}
+.mb .pr{font-size:24px}
+.lbl{font-weight:800;font-size:13px;margin:16px 0 8px;color:var(--mut)}
+.szs{display:flex;flex-wrap:wrap;gap:8px}
+.szs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.szs button.on{border-color:var(--mag);background:var(--mag);color:#fff}
+.btn{display:block;width:100%;margin-top:16px;padding:14px;border:none;border-radius:12px;background:var(--mag);color:#fff;font:inherit;font-weight:900;font-size:16px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+/* seleção */
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--melao);color:#fff;border:none;border-radius:14px;padding:13px 18px;font:inherit;font-weight:900;font-size:15px;box-shadow:0 8px 22px rgba(63,71,57,.35);cursor:pointer;display:none;gap:10px;align-items:center}
+.fab.show{display:flex}
+.fab i{font-style:normal;background:var(--yel);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 6px}
+.li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.li img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#F6F2F0}
+.li div{flex:1;font-size:14px;font-weight:700;line-height:1.25}
+.li small{display:block;color:var(--mut);font-weight:700;margin-top:2px}
+.li button{border:none;background:none;color:var(--mut);font-size:22px;cursor:pointer;padding:4px 8px}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:17px;padding:14px 0 2px}
+.cons{display:grid;gap:8px;margin-top:10px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:12px;background:#1FA463;color:#fff;font-weight:900;font-size:15px;text-decoration:none}
+.sec{width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.toast{white-space:nowrap;position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--melao);color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="logo">Mundo <span>Tuti Fruti</span><small>Por uma infância feliz</small></div>
+  <div class="tag">Jataí · GO</div>
+</div></div>
+
+<div class="wrap">
+  <section class="hero"><div>
+    <h1>Peças disponíveis na loja</h1>
+    <p>Escolha o tamanho, monte sua seleção e fale com a gente pelo WhatsApp.</p>
+  </div></section>
+</div>
+
+<div class="bar" id="bar"><div class="wrap">
+  <div class="row">
+    <form class="search" id="sf" role="search" action="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar peça, cor ou marca" aria-label="Buscar"></form>
+    <div class="sel">
+      <select id="fg" aria-label="Para quem"><option value="">Para todos</option><option>Menina</option><option>Menino</option><option>Unissex</option></select>
+      <select id="fs" aria-label="Tamanho"><option value="">Tamanho</option></select>
+      <select id="fb" aria-label="Marca"><option value="">Marca</option></select>
+      <select id="fo" aria-label="Ordenar"><option value="new">Novidades</option><option value="lo">Menor preço</option><option value="hi">Maior preço</option><option value="az">A–Z</option></select>
+    </div>
+  </div>
+  <div class="chips" id="cats"></div>
+</div></div>
+
+<div class="wrap">
+  <div class="info"><span id="count">Carregando…</span><button class="clear" id="clr" hidden>Limpar filtros</button></div>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" hidden>Ver mais peças</button>
+</div>
+<footer id="foot"></footer>
+
+<button class="fab" id="fab">Minha seleção <i id="fabn">0</i></button>
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Consultoras: número com DDI + DDD, só dígitos (ex.: "5564999999999"). Sem número, o cliente escolhe o contato no WhatsApp.
+const CONSULTORAS = [
+  {nome:"Consultora Zaira",         saud:"Zaira", num:"5564999510732"},
+  {nome:"Consultora Thaís / Simone", saud:"",      num:"5564996253395"}
+];
+const UPDATED = "23/11/2026";
+const PAGE = 24;
+const CAT_ORDER = ["Conjuntos","Vestidos e saias","Blusas e camisetas","Shorts, bermudas e calças","Macacões e bodies","Pijamas","Moda praia","Calçados","Enxoval","Acessórios e dia a dia","Brinquedos","Outros"];
+
+let ALL=[], view=[], shown=0, cat="", bag=[];
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function sizeKey(s){const t=s.toLowerCase();let m;
+  if(t==="rn")return[0,0];
+  if(m=t.match(/^(\d+)(?:-(\d+))? mes/))return[1,+m[1]];
+  if(m=t.match(/^(\d+) ano/))return[2,+m[1]];
+  const L=["pp","p","m","g","gg"];if(L.includes(t))return[3,L.indexOf(t)];
+  if(/^\d+$/.test(t))return[4,+t];return[5,0];}
+const cmpSize=(a,b)=>{const x=sizeKey(a),y=sizeKey(b);return x[0]-y[0]||x[1]-y[1]};
+
+/* fotos: carregadas em pacotes pequenos, logo que o card aparece na lista */
+const IMG={},BK={};
+function bucket(k){if(!BK[k])BK[k]=fetch(`b/${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>Object.assign(IMG,m)).catch(()=>{delete BK[k]});return BK[k]}
+function fill(root){
+  root.querySelectorAll("img[data-i]:not(.ok)").forEach(im=>{
+    const set=()=>{if(IMG[im.dataset.i]){im.src=IMG[im.dataset.i];im.onload=()=>im.classList.add("ok");if(im.complete)im.classList.add("ok")}};
+    if(IMG[im.dataset.i])set();else bucket(im.dataset.k).then(set);
+  });
+}
+
+try{bag=JSON.parse(localStorage.getItem("tf_bag")||"[]")}catch(e){bag=[]}
+function saveBag(){try{localStorage.setItem("tf_bag",JSON.stringify(bag))}catch(e){} $("fabn").textContent=bag.length;$("fab").classList.toggle("show",bag.length>0)}
+
+let UPD=UPDATED;
+fetch("meta.json").then(r=>r.ok?r.json():null).then(m=>{if(m&&m.atualizado){UPD=m.atualizado;const f=$("upd");if(f)f.textContent=UPD}}).catch(()=>{});
+fetch("produtos.json").then(r=>r.json()).then(d=>{
+  ALL=d.map(p=>({...p,q:norm([p.n,p.b].join(" "))}));
+  const sizes=[...new Set(ALL.flatMap(p=>p.s))].sort(cmpSize);
+  $("fs").innerHTML+=sizes.map(s=>`<option>${esc(s)}</option>`).join("");
+  const brands=[...new Set(ALL.map(p=>p.b).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+  $("fb").innerHTML+=brands.map(s=>`<option>${esc(s)}</option>`).join("");
+  const cats=CAT_ORDER.filter(c=>ALL.some(p=>p.c===c));
+  $("cats").innerHTML=`<button class="chip on" data-c="">Tudo</button>`+cats.map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("foot").innerHTML=`<b>Mundo Tuti Fruti</b> · Jataí-GO · mundotutifruti.com.br<br>Catálogo atualizado em <span id="upd">${UPD}</span>. Preços e disponibilidade sujeitos a alteração — confirme com nossa equipe.`;
+  bag=bag.filter(x=>ALL.some(p=>p.i===x.i));saveBag();apply();
+}).catch(()=>{$("count").textContent="";$("grid").innerHTML='<div class="empty">Não foi possível carregar o catálogo. Tente recarregar a página.</div>'});
+
+$("cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));apply()});
+["fg","fs","fb","fo"].forEach(id=>$(id).addEventListener("change",apply));
+let tq,lastQ="";
+function qChanged(){const v=$("q").value;if(v===lastQ)return;lastQ=v;clearTimeout(tq);tq=setTimeout(apply,250)}
+["input","keyup","change","search","compositionend"].forEach(ev=>$("q").addEventListener(ev,qChanged));
+setInterval(qChanged,400);
+function toResults(){const y=$("grid").getBoundingClientRect().top+window.scrollY-$("bar").offsetHeight-48;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}
+$("sf").addEventListener("submit",e=>{e.preventDefault();lastQ=$("q").value;clearTimeout(tq);apply();$("q").blur();toResults()});
+$("clr").addEventListener("click",()=>{$("q").value="";["fg","fs","fb"].forEach(i=>$(i).value="");$("fo").value="new";cat="";document.querySelectorAll(".chip").forEach((x,i)=>x.classList.toggle("on",i===0));apply()});
+$("more").addEventListener("click",()=>render());
+window.addEventListener("scroll",()=>$("bar").classList.toggle("stuck",$("bar").getBoundingClientRect().top<=0),{passive:true});
+
+function apply(){
+  const q=norm($("q").value.trim()).split(/\s+/).filter(Boolean),g=$("fg").value,s=$("fs").value,b=$("fb").value,o=$("fo").value;
+  view=ALL.filter(p=>(!cat||p.c===cat)&&(!g||p.g===g||(g!=="Unissex"&&p.g==="Unissex"))&&(!s||p.s.includes(s))&&(!b||p.b===b)&&q.every(w=>p.q.includes(w)));
+  if(o==="lo")view.sort((a,b)=>a.p-b.p);else if(o==="hi")view.sort((a,b)=>b.p-a.p);else if(o==="az")view.sort((a,b)=>a.n.localeCompare(b.n,"pt"));else view.sort((a,b)=>b.d.localeCompare(a.d)||a.k-b.k);
+  $("clr").hidden=!(q.length||g||s||b||cat||o!=="new");
+  $("count").textContent=(q.length?`${view.length===1?"1 peça encontrada":view.length+" peças encontradas"}`:(view.length===1?"1 peça":`${view.length} peças`));
+  if(document.activeElement===$("q")&&$("grid").getBoundingClientRect().top>window.innerHeight*0.55)toResults();
+  $("grid").innerHTML="";shown=0;
+  if(!view.length){$("grid").innerHTML='<div class="empty">Nenhuma peça encontrada com esses filtros.</div>';$("more").hidden=true;return}
+  render();
+}
+const priceHtml=p=>p.px>p.p?`<small>a partir de</small> ${brl(p.p)}`:brl(p.p);
+function render(){
+  const part=view.slice(shown,shown+PAGE);
+  const frag=document.createElement("div");
+  frag.innerHTML=part.map(p=>`<div class="card" data-i="${p.i}">
+    <div class="ph"><img data-i="${p.i}" data-k="${p.k}" alt="${esc(p.n)}"></div>
+    <div class="cb">${p.b?`<div class="brand">${esc(p.b)}</div>`:""}<div class="nm">${esc(p.n)}</div>
+    ${p.s.length?`<div class="sz">${p.s.map(esc).join(" · ")}</div>`:""}
+    <div class="pr">${priceHtml(p)}</div></div></div>`).join("");
+  const cards=[...frag.children];cards.forEach(c=>$("grid").appendChild(c));
+  cards.forEach(fill);
+  shown+=part.length;$("more").hidden=shown>=view.length;
+  $("more").textContent=`Ver mais peças (${view.length-shown})`;
+}
+$("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openItem(c.dataset.i)});
+
+let cur=null,curSize="";
+function openItem(id){
+  const p=cur=ALL.find(x=>x.i===id);curSize=p.s.length===1?p.s[0]:"";
+  $("md").innerHTML=`<button class="x" aria-label="Fechar">×</button>
+   <div class="ph"><img data-i="${p.i}" data-k="${p.k}" alt="${esc(p.n)}"></div>
+   <div class="mb">${p.b?`<div class="brand">${esc(p.b)}</div>`:""}<h2>${esc(p.n)}</h2>
+   <div class="pr">${priceHtml(p)}</div>
+   ${p.s.length?`<div class="lbl">Tamanhos disponíveis</div><div class="szs">${p.s.map(s=>`<button data-s="${esc(s)}" class="${s===curSize?"on":""}">${esc(s)}</button>`).join("")}</div>`:`<div class="lbl">Tamanho único</div>`}
+   <button class="btn" id="addb" ${p.s.length&&!curSize?"disabled":""}>Quero esta peça</button>
+   <div class="hint" id="hint">${p.s.length&&!curSize?"Escolha o tamanho para adicionar à sua seleção":"A peça vai para a sua seleção"}</div></div>`;
+  fill($("md"));
+  $("md").querySelector(".x").onclick=closeM;
+  $("md").querySelectorAll(".szs button").forEach(b=>b.onclick=()=>{curSize=b.dataset.s;$("md").querySelectorAll(".szs button").forEach(x=>x.classList.toggle("on",x===b));$("addb").disabled=false;$("hint").textContent="A peça vai para a sua seleção"});
+  $("addb").onclick=()=>{bag.push({i:p.i,n:p.n,b:p.b,p:p.p,s:curSize||"Único",cod:(p.v&&p.v[curSize])||p.cod,f:p.f});saveBag();closeM();toast("Adicionado à sua seleção")};
+  $("ov").classList.add("show");
+}
+function closeM(){$("ov").classList.remove("show")}
+$("ov").addEventListener("click",e=>{if(e.target===$("ov"))closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+
+function msg(nome){
+  const lines=bag.map((x,k)=>{const p=ALL.find(y=>y.i===x.i)||{};const cod=x.cod||(p.v&&p.v[x.s])||p.cod||"";const f=x.f||p.f||"";
+    return `${k+1}. ${x.n}${x.b?` (${x.b})`:""}\n   Tam. ${x.s} — ${brl(x.p)}${cod?`\n   Cód.: ${cod}`:""}${f?`\n   Foto: ${f}`:""}`});
+  const t=bag.reduce((a,x)=>a+x.p,0);
+  return `Olá${nome?`, ${nome}`:""}! Vi o catálogo da Tuti Fruti e tenho interesse nestas peças:\n\n${lines.join("\n\n")}\n\nTotal aproximado: ${brl(t)}`;
+}
+const waIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+$("fab").onclick=openBag;
+function openBag(){
+  const t=bag.reduce((a,x)=>a+x.p,0);
+  const withNum=CONSULTORAS.filter(c=>c.num);
+  const links=withNum.length
+    ? `<div class="lbl">Enviar para uma consultora</div><div class="cons">${withNum.map(c=>`<a class="wa" href="https://wa.me/${c.num}?text=${encodeURIComponent(msg(c.saud))}" target="_blank" rel="noopener">${waIcon} ${esc(c.nome)}</a>`).join("")}</div>`
+    : `<div class="cons"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg(""))}" target="_blank" rel="noopener">${waIcon} Enviar pelo WhatsApp</a></div>`;
+  $("md").innerHTML=`<button class="x" aria-label="Fechar">×</button><div class="mb">
+   <h2>Minha seleção</h2>
+   ${bag.map((x,k)=>`<div class="li"><img data-i="${x.i}" data-k="${(ALL.find(p=>p.i===x.i)||{}).k}" alt=""><div>${esc(x.n)}<small>Tam. ${esc(x.s)} · ${brl(x.p)}${x.cod?` · Cód. ${esc(x.cod)}`:""}</small></div><button data-k="${k}" aria-label="Remover">×</button></div>`).join("")}
+   <div class="tot"><span>Total aproximado</span><span>${brl(t)}</span></div>
+   ${links}
+   <button class="sec" id="cpy">Copiar lista</button>
+   <button class="sec" id="clrb">Limpar seleção</button></div>`;
+  fill($("md"));
+  $("md").querySelector(".x").onclick=closeM;
+  $("md").querySelectorAll(".li button").forEach(b=>b.onclick=()=>{bag.splice(+b.dataset.k,1);saveBag();bag.length?openBag():closeM()});
+  $("cpy").onclick=async()=>{try{await navigator.clipboard.writeText(msg(""));toast("Lista copiada")}catch(e){toast("Não foi possível copiar")}};
+  $("clrb").onclick=()=>{bag=[];saveBag();closeM()};
+  $("ov").classList.add("show");
+}
+let tt;function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),1800)}
+</script>
+</body>
+</html>
