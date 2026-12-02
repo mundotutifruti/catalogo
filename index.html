@@ -69,6 +69,13 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 110px
 .md{background:#fff;width:100%;max-width:500px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;position:relative}
 @media(min-width:700px){.md{border-radius:22px}}
 .md .ph{aspect-ratio:1/1;background:#fff}
+.md .ph{position:relative;cursor:zoom-in}
+.zb{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
+.zv{position:fixed;inset:0;background:#111;z-index:70;display:none;touch-action:none;overflow:hidden}
+.zv.show{display:block}
+.zv img{position:absolute;left:50%;top:50%;max-width:100vw;max-height:100vh;transform-origin:center center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.zv .x{position:fixed;top:14px;right:14px;z-index:72}
+.zv .zh{position:fixed;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-size:13px;font-weight:700;opacity:.8;pointer-events:none}
 .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:22px;line-height:1;cursor:pointer;z-index:2;color:var(--ink)}
 .mb{padding:16px 20px 22px}
 .mb h2{margin:4px 0 6px;font-size:20px;line-height:1.25}
@@ -229,7 +236,7 @@ let cur=null,curSize="";
 function openItem(id){
   const p=cur=ALL.find(x=>x.i===id);curSize=p.s.length===1?p.s[0]:"";
   $("md").innerHTML=`<button class="x" aria-label="Fechar">×</button>
-   <div class="ph"><img data-i="${p.i}" data-k="${p.k}" alt="${esc(p.n)}"></div>
+   <div class="ph" id="mph"><img data-i="${p.i}" data-k="${p.k}" alt="${esc(p.n)}"><span class="zb">🔍 Ampliar foto</span></div>
    <div class="mb">${p.b?`<div class="brand">${esc(p.b)}</div>`:""}<h2>${esc(p.n)}</h2>
    <div class="pr">${priceHtml(p)}</div>
    ${p.s.length?`<div class="lbl">Tamanhos disponíveis</div><div class="szs">${p.s.map(s=>`<button data-s="${esc(s)}" class="${s===curSize?"on":""}">${esc(s)}</button>`).join("")}</div>`:`<div class="lbl">Tamanho único</div>`}
@@ -237,13 +244,32 @@ function openItem(id){
    <div class="hint" id="hint">${p.s.length&&!curSize?"Escolha o tamanho para adicionar à sua seleção":"A peça vai para a sua seleção"}</div></div>`;
   fill($("md"));
   $("md").querySelector(".x").onclick=closeM;
+  $("mph").onclick=()=>openZoom(p);
   $("md").querySelectorAll(".szs button").forEach(b=>b.onclick=()=>{curSize=b.dataset.s;$("md").querySelectorAll(".szs button").forEach(x=>x.classList.toggle("on",x===b));$("addb").disabled=false;$("hint").textContent="A peça vai para a sua seleção"});
   $("addb").onclick=()=>{bag.push({i:p.i,n:p.n,b:p.b,p:p.p,s:curSize||"Único",cod:(p.v&&p.v[curSize])||p.cod,f:p.f});saveBag();closeM();toast("Adicionado à sua seleção")};
   $("ov").classList.add("show");
 }
 function closeM(){$("ov").classList.remove("show")}
+/* zoom da foto: abre em tela cheia com a foto original; pinça, duplo toque ou roda do mouse para ampliar */
+const zv=document.createElement("div");zv.className="zv";zv.innerHTML='<button class="x" aria-label="Fechar">×</button><img alt=""><div class="zh">Toque duas vezes ou use dois dedos para ampliar</div>';document.body.appendChild(zv);
+const zi=zv.querySelector("img");let zs=1,zx=0,zy=0;const pts=new Map();let pinch=null,drag=null,lastTap=0;
+function zApply(){zi.style.transform=`translate(-50%,-50%) translate(${zx}px,${zy}px) scale(${zs})`}
+function zClamp(){if(zs<=1){zs=1;zx=0;zy=0;return}const w=zi.offsetWidth*zs,h=zi.offsetHeight*zs,mx=Math.max(0,(w-innerWidth)/2),my=Math.max(0,(h-innerHeight)/2);zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy))}
+function zAt(ns,cx,cy){ns=Math.min(5,Math.max(1,ns));const ox=cx-innerWidth/2-zx,oy=cy-innerHeight/2-zy;zx-=ox*(ns/zs-1);zy-=oy*(ns/zs-1);zs=ns;zClamp();zApply()}
+function openZoom(p){zs=1;zx=0;zy=0;zi.src=IMG[p.i]||"";zApply();zv.classList.add("show");zv.querySelector(".zh").style.display="";if(p.f){const hi=new Image();hi.onload=()=>{if(zv.classList.contains("show"))zi.src=p.f};hi.src=p.f}}
+function closeZoom(){zv.classList.remove("show");pts.clear();pinch=drag=null}
+zv.querySelector(".x").onclick=e=>{e.stopPropagation();closeZoom()};
+zv.addEventListener("pointerdown",e=>{if(e.target.closest(".x"))return;zv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});zv.querySelector(".zh").style.display="none";
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:zs};drag=null}
+  else if(pts.size===1){drag={x:e.clientX,y:e.clientY,zx,zy};const t=Date.now();if(t-lastTap<300){zAt(zs>1.2?1:2.5,e.clientX,e.clientY);drag=null}lastTap=t}});
+zv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pts.size===2){const [a,b]=[...pts.values()];zAt(pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+  else if(drag&&zs>1){zx=drag.zx+e.clientX-drag.x;zy=drag.zy+e.clientY-drag.y;zClamp();zApply()}});
+const zEnd=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)drag=null};
+zv.addEventListener("pointerup",zEnd);zv.addEventListener("pointercancel",zEnd);
+zv.addEventListener("wheel",e=>{e.preventDefault();zAt(zs*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))closeM()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(zv.classList.contains("show"))closeZoom();else closeM()}});
 
 function msg(nome){
   const lines=bag.map((x,k)=>{const p=ALL.find(y=>y.i===x.i)||{};const cod=x.cod||(p.v&&p.v[x.s])||p.cod||"";const f=x.f||p.f||"";
