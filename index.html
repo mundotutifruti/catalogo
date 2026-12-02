@@ -70,6 +70,16 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 110px
 @media(min-width:700px){.md{border-radius:22px}}
 .md .ph{aspect-ratio:1/1;background:#fff}
 .md .ph{position:relative;cursor:zoom-in}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;opacity:1}
+.gn{position:absolute;right:12px;bottom:12px;background:rgba(63,71,57,.8);color:#fff;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:800;pointer-events:none}
+.ga{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:20px;font-weight:900;color:var(--ink);cursor:pointer;z-index:2}
+.ga.l{left:10px}.ga.r{right:10px}
+.cnt{position:absolute;right:8px;top:8px;background:rgba(63,71,57,.78);color:#fff;border-radius:12px;padding:3px 8px;font-size:11px;font-weight:800}
+.zv .za{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.85);font-size:24px;font-weight:900;color:#222;cursor:pointer;z-index:72}
+.zv .za.l{left:10px}.zv .za.r{right:10px}
+.zv .zn{position:fixed;top:22px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:14px;pointer-events:none}
 .zb{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
 .zv{position:fixed;inset:0;background:#111;z-index:70;display:none;touch-action:none;overflow:hidden}
 .zv.show{display:block}
@@ -181,7 +191,9 @@ function saveBag(){try{localStorage.setItem("tf_bag",JSON.stringify(bag))}catch(
 
 let UPD=UPDATED;
 fetch("meta.json").then(r=>r.ok?r.json():null).then(m=>{if(m&&m.atualizado){UPD=m.atualizado;const f=$("upd");if(f)f.textContent=UPD}}).catch(()=>{});
-fetch("produtos.json").then(r=>r.json()).then(d=>{
+let FOTOS={};const FP=fetch("fotos.json").then(r=>r.ok?r.json():{}).then(m=>{FOTOS=m||{}}).catch(()=>{});
+const fotosDe=p=>FOTOS[p.i]&&FOTOS[p.i].length>1?FOTOS[p.i]:[p.f];
+fetch("produtos.json").then(r=>r.json()).then(d=>FP.then(()=>d)).then(d=>{
   ALL=d.map(p=>({...p,q:norm([p.n,p.b].join(" "))}));
   const sizes=[...new Set(ALL.flatMap(p=>p.s))].sort(cmpSize);
   $("fs").innerHTML+=sizes.map(s=>`<option>${esc(s)}</option>`).join("");
@@ -221,7 +233,7 @@ function render(){
   const part=view.slice(shown,shown+PAGE);
   const frag=document.createElement("div");
   frag.innerHTML=part.map(p=>`<div class="card" data-i="${p.i}">
-    <div class="ph"><img data-i="${p.i}" data-k="${p.k}" alt="${esc(p.n)}"></div>
+    <div class="ph"><img data-i="${p.i}" data-k="${p.k}" alt="${esc(p.n)}">${FOTOS[p.i]&&FOTOS[p.i].length>1?`<span class="cnt">📷 ${FOTOS[p.i].length}</span>`:""}</div>
     <div class="cb">${p.b?`<div class="brand">${esc(p.b)}</div>`:""}<div class="nm">${esc(p.n)}</div>
     ${p.s.length?`<div class="sz">${p.s.map(esc).join(" · ")}</div>`:""}
     <div class="pr">${priceHtml(p)}</div></div></div>`).join("");
@@ -236,7 +248,7 @@ let cur=null,curSize="";
 function openItem(id){
   const p=cur=ALL.find(x=>x.i===id);curSize=p.s.length===1?p.s[0]:"";
   $("md").innerHTML=`<button class="x" aria-label="Fechar">×</button>
-   <div class="ph" id="mph"><img data-i="${p.i}" data-k="${p.k}" alt="${esc(p.n)}"><span class="zb">🔍 Ampliar foto</span></div>
+   <div class="ph" id="mph"><div class="gal" id="gal">${fotosDe(p).map((u,j)=>j?`<img class="ok" src="${esc(u)}" alt="${esc(p.n)} — foto ${j+1}" loading="lazy">`:`<img data-i="${p.i}" data-k="${p.k}" alt="${esc(p.n)}">`).join("")}</div>${fotosDe(p).length>1?`<button class="ga l" aria-label="Foto anterior">‹</button><button class="ga r" aria-label="Próxima foto">›</button><span class="gn" id="gn">1/${fotosDe(p).length}</span>`:""}<span class="zb">🔍 Ampliar foto</span></div>
    <div class="mb">${p.b?`<div class="brand">${esc(p.b)}</div>`:""}<h2>${esc(p.n)}</h2>
    <div class="pr">${priceHtml(p)}</div>
    ${p.s.length?`<div class="lbl">Tamanhos disponíveis</div><div class="szs">${p.s.map(s=>`<button data-s="${esc(s)}" class="${s===curSize?"on":""}">${esc(s)}</button>`).join("")}</div>`:`<div class="lbl">Tamanho único</div>`}
@@ -244,32 +256,40 @@ function openItem(id){
    <div class="hint" id="hint">${p.s.length&&!curSize?"Escolha o tamanho para adicionar à sua seleção":"A peça vai para a sua seleção"}</div></div>`;
   fill($("md"));
   $("md").querySelector(".x").onclick=closeM;
-  $("mph").onclick=()=>openZoom(p);
+  const gal=$("gal"),nf=fotosDe(p).length,gi=()=>Math.round(gal.scrollLeft/gal.clientWidth);
+  if(nf>1){gal.addEventListener("scroll",()=>{$("gn").textContent=`${gi()+1}/${nf}`},{passive:true});
+    $("mph").querySelectorAll(".ga").forEach(b=>b.onclick=e=>{e.stopPropagation();const j=Math.min(nf-1,Math.max(0,gi()+(b.classList.contains("r")?1:-1)));gal.scrollTo({left:j*gal.clientWidth,behavior:"smooth"})})}
+  $("mph").onclick=()=>openZoom(p,gi());
   $("md").querySelectorAll(".szs button").forEach(b=>b.onclick=()=>{curSize=b.dataset.s;$("md").querySelectorAll(".szs button").forEach(x=>x.classList.toggle("on",x===b));$("addb").disabled=false;$("hint").textContent="A peça vai para a sua seleção"});
   $("addb").onclick=()=>{bag.push({i:p.i,n:p.n,b:p.b,p:p.p,s:curSize||"Único",cod:(p.v&&p.v[curSize])||p.cod,f:p.f});saveBag();closeM();toast("Adicionado à sua seleção")};
   $("ov").classList.add("show");
 }
 function closeM(){$("ov").classList.remove("show")}
 /* zoom da foto: abre em tela cheia com a foto original; pinça, duplo toque ou roda do mouse para ampliar */
-const zv=document.createElement("div");zv.className="zv";zv.innerHTML='<button class="x" aria-label="Fechar">×</button><img alt=""><div class="zh">Toque duas vezes ou use dois dedos para ampliar</div>';document.body.appendChild(zv);
+const zv=document.createElement("div");zv.className="zv";zv.innerHTML='<button class="x" aria-label="Fechar">×</button><img alt=""><button class="za l" aria-label="Foto anterior">‹</button><button class="za r" aria-label="Próxima foto">›</button><div class="zn"></div><div class="zh">Toque duas vezes ou use dois dedos para ampliar</div>';document.body.appendChild(zv);
 const zi=zv.querySelector("img");let zs=1,zx=0,zy=0;const pts=new Map();let pinch=null,drag=null,lastTap=0;
 function zApply(){zi.style.transform=`translate(-50%,-50%) translate(${zx}px,${zy}px) scale(${zs})`}
 function zClamp(){if(zs<=1){zs=1;zx=0;zy=0;return}const w=zi.offsetWidth*zs,h=zi.offsetHeight*zs,mx=Math.max(0,(w-innerWidth)/2),my=Math.max(0,(h-innerHeight)/2);zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy))}
 function zAt(ns,cx,cy){ns=Math.min(5,Math.max(1,ns));const ox=cx-innerWidth/2-zx,oy=cy-innerHeight/2-zy;zx-=ox*(ns/zs-1);zy-=oy*(ns/zs-1);zs=ns;zClamp();zApply()}
-function openZoom(p){zs=1;zx=0;zy=0;zi.src=IMG[p.i]||"";zApply();zv.classList.add("show");zv.querySelector(".zh").style.display="";if(p.f){const hi=new Image();hi.onload=()=>{if(zv.classList.contains("show"))zi.src=p.f};hi.src=p.f}}
+let zp=null,zj=0;
+function zShow(){const L=fotosDe(zp),u=L[zj];zs=1;zx=0;zy=0;zApply();zi.src=zj===0&&IMG[zp.i]?IMG[zp.i]:u;const hi=new Image();hi.onload=()=>{if(zv.classList.contains("show")&&fotosDe(zp)[zj]===u)zi.src=u};hi.src=u;
+  const many=L.length>1;zv.querySelectorAll(".za").forEach(b=>b.style.display=many?"":"none");zv.querySelector(".zn").textContent=many?`${zj+1} / ${L.length}`:""}
+function zGo(d){const n=fotosDe(zp).length;if(n<2)return;zj=(zj+d+n)%n;zShow()}
+function openZoom(p,j){zp=p;zj=j||0;zv.classList.add("show");zv.querySelector(".zh").style.display="";zShow()}
+zv.querySelector(".za.l").onclick=e=>{e.stopPropagation();zGo(-1)};zv.querySelector(".za.r").onclick=e=>{e.stopPropagation();zGo(1)};
 function closeZoom(){zv.classList.remove("show");pts.clear();pinch=drag=null}
 zv.querySelector(".x").onclick=e=>{e.stopPropagation();closeZoom()};
-zv.addEventListener("pointerdown",e=>{if(e.target.closest(".x"))return;zv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});zv.querySelector(".zh").style.display="none";
+zv.addEventListener("pointerdown",e=>{if(e.target.closest(".x,.za"))return;zv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});zv.querySelector(".zh").style.display="none";
   if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:zs};drag=null}
   else if(pts.size===1){drag={x:e.clientX,y:e.clientY,zx,zy};const t=Date.now();if(t-lastTap<300){zAt(zs>1.2?1:2.5,e.clientX,e.clientY);drag=null}lastTap=t}});
 zv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&pts.size===2){const [a,b]=[...pts.values()];zAt(pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2)}
   else if(drag&&zs>1){zx=drag.zx+e.clientX-drag.x;zy=drag.zy+e.clientY-drag.y;zClamp();zApply()}});
-const zEnd=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)drag=null};
+const zEnd=e=>{if(drag&&zs<=1&&pts.size===1){const dx=e.clientX-drag.x;if(Math.abs(dx)>60)zGo(dx<0?1:-1)}pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)drag=null};
 zv.addEventListener("pointerup",zEnd);zv.addEventListener("pointercancel",zEnd);
 zv.addEventListener("wheel",e=>{e.preventDefault();zAt(zs*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))closeM()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(zv.classList.contains("show"))closeZoom();else closeM()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(zv.classList.contains("show"))closeZoom();else closeM()}else if(zv.classList.contains("show")&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))zGo(e.key==="ArrowRight"?1:-1)});
 
 function msg(nome){
   const lines=bag.map((x,k)=>{const p=ALL.find(y=>y.i===x.i)||{};const cod=x.cod||(p.v&&p.v[x.s])||p.cod||"";const f=x.f||p.f||"";
