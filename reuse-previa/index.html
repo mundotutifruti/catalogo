@@ -1,0 +1,232 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"></head><body>
+<title>Reuse Tuti Fruti</title>
+<meta name="claude:search" content="Vitrine de desapego de roupas infantis seminovas, aprovadas pela loja, com filtros por tamanho, gênero e marca. A pessoa vê a foto, o tamanho, o estado e o preço de cada peça e chama a loja pelo WhatsApp para comprar ou para desapegar. Visual colorido em magenta, azul e amarelo, parecido com um brechó infantil online.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--mag:#A4036F;--blue:#1CA4B6;--yel:#FEC601;--lima:#C2EFB3;--melao:#3F4739;--pes:#F5D3C8;
+--bg:light-dark(#fff,#1b1418);--ink:light-dark(#2b2328,#f6eef2);--soft:light-dark(#fbf1f6,#2a1e25);--card:light-dark(#fff,#241a20);--line:light-dark(#f0dbe6,#3a2b33);--mute:light-dark(#6c5d65,#bfaeb7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Pally,Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:800 16px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.b-yel{background:var(--yel);color:#3F4739}.b-white{background:#fff;color:var(--mag)}.b-mag{background:var(--mag);color:#fff}
+/* top */
+header{background:var(--mag);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--mag);z-index:6}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:none}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.5px;text-decoration:none}.logo span{color:var(--yel)}
+nav{display:flex;gap:18px;font-weight:700;font-size:15px}nav a{text-decoration:none;opacity:.92}
+@media(max-width:640px){nav{display:none}}
+/* hero */
+.hero{background:var(--mag);color:#fff;padding-top:clamp(28px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:34em;margin:18px 0 26px;opacity:.95}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:440px;margin:0 auto}}
+/* steps */
+.how{background:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.lane{background:var(--card);border-radius:24px;padding:24px;border:2px solid var(--line)}
+.lane h3{font-size:24px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+ol li:first-child{border-top:0}
+ol li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--c)}
+ol li b{display:block}
+/* fee */
+.fee{background:var(--yel);color:#3F4739}
+.fee .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+@media(max-width:760px){.fee .wrap{grid-template-columns:minmax(0,1fr)}}
+.calc{background:#fff;border-radius:24px;padding:22px;color:#3F4739}
+.calc label{font-weight:800;display:block;margin-bottom:8px}
+.calc input{width:100%;font:800 22px Nunito,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid #eadfa6;color:#3F4739;background:#fffbe6}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;text-align:center}
+.flow div{border-radius:16px;padding:12px 6px;background:#fff6cc}
+.flow b{display:block;font-size:clamp(18px,3vw,24px);font-weight:900}
+.flow small{font-size:13px;font-weight:700}
+.flow .v{background:var(--mag);color:#fff}
+/* vitrine */
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;align-items:center}
+select{min-height:44px;font:700 16px Nunito,sans-serif;padding:0 36px 0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.count{color:var(--mute);font-weight:700;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;display:grid;place-items:center;position:relative}
+.ph svg{width:62%;height:auto}
+.code{position:absolute;top:10px;left:10px;background:#fff;color:var(--mag);font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px}
+.st{position:absolute;top:10px;right:10px;background:var(--melao);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:18px;line-height:1.2}
+.meta{color:var(--mute);font-size:14px;font-weight:600}
+.price{font-size:24px;font-weight:900;color:var(--mag);margin-top:auto;padding-top:8px}
+:root[data-theme=dark] .price{color:#ff6fc0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:#ff6fc0}}
+.item .btn{margin-top:10px;width:100%}
+.empty{padding:40px;text-align:center;color:var(--mute);font-weight:700;grid-column:1/-1}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* brands */
+.brands{background:var(--blue);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips span{background:#fff;color:#11707d;font-weight:800;padding:8px 16px;border-radius:999px;font-size:15px}
+/* rules */
+.rules ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;list-style:none;padding:0;margin:20px 0 0}
+.rules li{background:var(--soft);border-radius:20px;padding:18px}
+.rules li b{display:block;font-size:18px;margin-bottom:4px;color:var(--mag)}
+:root[data-theme=dark] .rules li b{color:#ff6fc0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rules li b{color:#ff6fc0}}
+/* cta + footer */
+.cta{background:var(--mag);color:#fff;text-align:center}
+.cta p{max-width:36em;margin:12px auto 22px;font-size:18px}
+footer{background:var(--melao);color:#fff;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--lima)}
+@media(prefers-reduced-motion:no-preference){.item{transition:transform .15s}.item:hover{transform:translateY(-3px)}}
+</style>
+
+<header><div class="wrap"><a class="logo" href="#topo">Tuti Fruti <span>Reuse</span></a>
+<nav><a href="#vitrine">Vitrine</a><a href="#como">Como funciona</a><a href="#marcas">Marcas</a><a href="#regras">Regras</a></nav></div></header>
+
+<section class="band hero" id="topo"><div class="wrap">
+<div>
+<h1>Roupinha boa <em>passa adiante.</em></h1>
+<p>Peças das marcas da Tuti Fruti que já não servem mais, escolhidas e aprovadas pela nossa equipe. Quem desapega ganha vale-compras. Quem compra leva qualidade por menos.</p>
+<div class="ctas"><a class="btn b-yel" href="#vitrine">Ver peças disponíveis</a><a class="btn b-white" id="ctaDesapegar" href="#">Quero desapegar</a></div>
+</div>
+<svg viewBox="0 0 440 360" aria-hidden="true">
+<ellipse cx="220" cy="336" rx="190" ry="14" fill="#7d0254"/>
+<path d="M40 70 Q220 20 400 70" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(70 52)"><path d="M0 0h8v14h-8z" fill="#FEC601"/><path d="M-38 30 L-10 12 Q4 22 18 12 L46 30 L36 52 L28 48 L28 120 L-20 120 L-20 48 L-28 52Z" fill="#1CA4B6"/><path d="M-20 48 L28 48 L28 120 L-20 120Z" fill="#168f9f" opacity=".35"/><circle cx="4" cy="76" r="9" fill="#FEC601"/></g>
+<g transform="translate(220 40)"><path d="M0 0h8v16h-8z" fill="#FEC601"/><path d="M-30 30 L-8 14 Q4 24 16 14 L38 30 L30 46 L22 44 L48 150 L-40 150 L-14 44 L-22 46Z" fill="#F5D3C8"/><path d="M-14 44 L22 44 L48 150 L4 150Z" fill="#e7b9ab"/><path d="M-36 132 Q4 142 46 132" fill="none" stroke="#A4036F" stroke-width="4"/><circle cx="-6" cy="80" r="5" fill="#A4036F"/><circle cx="14" cy="98" r="5" fill="#A4036F"/><circle cx="-2" cy="114" r="5" fill="#A4036F"/></g>
+<g transform="translate(362 58)"><path d="M0 0h8v12h-8z" fill="#FEC601"/><path d="M-30 26 L30 26 L36 60 L24 60 L22 126 L6 126 L4 70 L0 70 L-2 126 L-18 126 L-20 60 L-32 60Z" fill="#C2EFB3"/><path d="M4 70 L6 126 L22 126 L24 60Z" fill="#a6dc94"/><rect x="-30" y="26" width="60" height="10" fill="#3F4739"/></g>
+<g transform="translate(130 250)"><rect width="190" height="70" rx="16" fill="#FEC601"/><rect width="190" height="22" rx="10" fill="#f3b900"/><text x="95" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="26" fill="#fff" style="paint-order:stroke" stroke="#d9a800" stroke-width="1">10% em vale</text></g>
+</svg>
+</div></section>
+
+<section class="band" id="vitrine"><div class="wrap">
+<h2>Vitrine do Reuse</h2>
+<p>Gostou de uma peça? Toque em <b>Tenho interesse</b> e fale com a Tuti Fruti pelo WhatsApp. A gente separa a peça e você paga e retira na loja.</p>
+<div class="bar">
+<select id="fTam" aria-label="Tamanho"></select>
+<select id="fGen" aria-label="Gênero"></select>
+<select id="fMarca" aria-label="Marca"></select>
+<span class="count" id="count"></span>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note">Peças de exemplo, só para mostrar o layout. As peças reais entram quando forem aprovadas.</p>
+</div></section>
+
+<section class="band how" id="como"><div class="wrap">
+<h2>Como funciona</h2>
+<p>A Tuti Fruti aprova cada peça, recebe o pagamento e é o ponto de retirada. Quem vende e quem compra não trocam contato.</p>
+<div class="cols">
+<div class="lane" style="--c:var(--mag)"><h3><span class="dot" style="background:var(--mag)"></span>Para quem desapega</h3><ol>
+<li><span><b>Mande fotos e o valor</b>Envie pelo WhatsApp da loja fotos da peça (frente, costas e etiqueta), tamanho e o preço que você quer.</span></li>
+<li><span><b>A gente aprova</b>Conferimos marca e estado. Aprovada, a peça ganha um código e entra na vitrine.</span></li>
+<li><span><b>A peça fica com você</b>Você guarda a peça até aparecer um comprador. Quando aparecer, avisamos pelo WhatsApp e você deixa a peça na loja.</span></li>
+<li><span><b>Receba 90% + vale</b>O comprador paga na loja ao retirar. A gente repassa 90% do valor para você e os outros 10% viram vale-compras na Tuti Fruti.</span></li>
+</ol></div>
+<div class="lane" style="--c:var(--blue)"><h3><span class="dot" style="background:var(--blue)"></span>Para quem compra</h3><ol>
+<li><span><b>Escolha na vitrine</b>Filtre por tamanho, gênero e marca. Cada peça tem um código, como R001.</span></li>
+<li><span><b>Toque em Tenho interesse</b>O WhatsApp da loja abre com o código da peça já escrito.</span></li>
+<li><span><b>A gente separa</b>Confirmamos a disponibilidade e avisamos quando a peça estiver na loja para retirada.</span></li>
+<li><span><b>Pague e retire na loja</b>Você vê a peça pessoalmente, paga na Tuti Fruti e leva. E aproveita para conhecer as novidades da loja.</span></li>
+</ol></div>
+</div></div></section>
+
+<section class="band fee"><div class="wrap">
+<div><h2>Os 10% voltam para você</h2><p style="font-size:18px">Você recebe 90% em dinheiro. Os outros 10% não ficam com a loja: viram vale-compras na Tuti Fruti, para usar em peças novas.</p></div>
+<div class="calc"><label for="valor">Se a sua peça for vendida por</label>
+<input id="valor" type="number" inputmode="decimal" min="0" step="1" value="120">
+<div class="flow"><div><small>Comprador paga</small><b id="o1"></b></div><div><small>Você recebe em dinheiro</small><b id="o2"></b></div><div class="v"><small>E ganha em vale</small><b id="o3"></b></div></div>
+</div>
+</div></section>
+
+<section class="band brands" id="marcas"><div class="wrap">
+<h2>Marcas aceitas</h2>
+<p>O Reuse aceita só peças das marcas que a Tuti Fruti trabalha. Assim a gente garante a qualidade de tudo que está na vitrine.</p>
+<div class="chips" id="chips"></div>
+</div></section>
+
+<section class="band rules" id="regras"><div class="wrap">
+<h2>Regras do Reuse</h2>
+<ul>
+<li><b>Peça em bom estado</b>Sem manchas, furos ou defeitos. A equipe pode recusar peças que não estejam boas para uso.</li>
+<li><b>Só marcas da loja</b>Aceitamos apenas as marcas da lista acima, com etiqueta de marca visível na foto.</li>
+<li><b>Preço é seu</b>Quem desapega define o valor. A loja pode sugerir um ajuste para a peça vender mais rápido.</li>
+<li><b>Sem dados expostos</b>Nome e telefone de quem vende e de quem compra nunca são compartilhados. Todo contato passa pela Tuti Fruti.</li>
+<li><b>Loja é ponto de retirada</b>A peça fica com a dona até aparecer comprador. Aí ela deixa a peça na loja, o comprador paga e retira aqui.</li>
+<li><b>Vendeu, saiu da vitrine</b>Quando a venda é concluída, a peça é retirada do site. Desistiu? É só avisar a loja.</li>
+</ul>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+<h2>Tem roupinha parada no armário?</h2>
+<p>Mande as fotos e o valor pelo WhatsApp da Tuti Fruti. Se a peça for aprovada, ela entra na vitrine.</p>
+<a class="btn b-yel" id="ctaDesapegar2" href="#">Quero desapegar</a>
+<p style="font-size:15px;margin-top:14px">WhatsApp da loja: (64) 99988-5621</p>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+<span><b>Tuti Fruti</b> · Por Uma Infância Feliz · Jataí, GO</span>
+<span><a href="https://mundotutifruti.com.br">mundotutifruti.com.br</a> · <a href="https://www.instagram.com/mundotutifruti">@mundotutifruti</a></span>
+</div></footer>
+
+<script>
+{
+const WA='5564999885621';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const MARCAS=['Anime','Youccie','Pituchinhus','Momi','Reserva Mini','Lacoste','Levi\'s','Tommy Hilfiger','Metoo','Büp Baby','Up Baby','Quimby','Bee Loop','Puket','Bugbee','King & Joe','Anjos Baby','Siri','Dedeka','Dudes','Precoce','Tip Toey Joey'];
+// Peças aprovadas: código, título, marca, tamanho, gênero, estado, preço, tipo do desenho, cor
+const PECAS=[
+['R001','Vestido floral','Anime','4','Menina','Seminovo',89,'vestido','#F5D3C8'],
+['R002','Camisa polo','Lacoste','6','Menino','Ótimo estado',120,'camisa','#1CA4B6'],
+['R003','Conjunto moletom','Youccie','2','Menina','Seminovo',75,'camisa','#C2EFB3'],
+['R004','Bermuda jeans','Levi\'s','8','Menino','Ótimo estado',65,'calca','#5b7fa6'],
+['R005','Body manga longa','Up Baby','P','Unissex','Novo com etiqueta',39,'camisa','#FEC601'],
+['R006','Vestido de festa','Pituchinhus','3','Menina','Usado 1 vez',140,'vestido','#A4036F'],
+['R007','Calça sarja','Reserva Mini','10','Menino','Seminovo',70,'calca','#3F4739'],
+['R008','Pijama','Puket','4','Unissex','Ótimo estado',55,'camisa','#F5D3C8']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const art={
+vestido:c=>`<svg viewBox="0 0 100 110"><path d="M38 6h24l4 22-8 6 26 70H16l26-70-8-6z" fill="${c}"/><path d="M42 34h16l26 70H50z" fill="#000" opacity=".1"/><path d="M34 28h32" stroke="#fff" stroke-width="4"/></svg>`,
+camisa:c=>`<svg viewBox="0 0 100 110"><path d="M34 8 Q50 20 66 8 L94 26 L84 46 L74 40 V104 H26 V40 L16 46 L6 26Z" fill="${c}"/><path d="M50 40H74V104H50Z" fill="#000" opacity=".1"/><path d="M34 8 Q50 26 66 8" fill="none" stroke="#fff" stroke-width="3"/></svg>`,
+calca:c=>`<svg viewBox="0 0 100 110"><path d="M22 6H78L84 104H58L50 40L42 104H16Z" fill="${c}"/><path d="M50 40L58 104H84L78 6H50Z" fill="#000" opacity=".12"/><rect x="22" y="6" width="56" height="10" fill="#000" opacity=".2"/></svg>`
+};
+const sel=(id,label,vals)=>{document.getElementById(id).innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('')};
+const uniq=i=>[...new Set(PECAS.map(p=>p[i]))];
+sel('fTam','Todos os tamanhos',uniq(3));sel('fGen','Todos os gêneros',uniq(4));sel('fMarca','Todas as marcas',uniq(2).sort());
+const grid=document.getElementById('grid');
+const render=()=>{
+const t=fTam.value,g=fGen.value,m=fMarca.value;
+const list=PECAS.filter(p=>(!t||p[3]===t)&&(!g||p[4]===g)&&(!m||p[2]===m));
+document.getElementById('count').textContent=list.length+(list.length===1?' peça':' peças');
+grid.innerHTML=list.length?list.map(p=>`<article class="item"><div class="ph" style="background:${p[8]}22"><span class="code">${esc(p[0])}</span><span class="st">${esc(p[5])}</span>${art[p[7]](p[8])}</div><div class="info"><h3>${esc(p[1])}</h3><span class="meta">${esc(p[2])} · Tam. ${esc(p[3])} · ${esc(p[4])}</span><span class="price">${brl(p[6])}</span><a class="btn b-mag" href="${wa('Olá! Tenho interesse na peça '+p[0]+' ('+p[1]+', '+p[2]+', tam. '+p[3]+') do Reuse Tuti Fruti.')}" target="_blank" rel="noopener">Tenho interesse</a></div></article>`).join(''):'<div class="empty">Nenhuma peça com esses filtros agora. Volte em breve!</div>';
+};
+['fTam','fGen','fMarca'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+render();
+document.getElementById('chips').innerHTML=MARCAS.map(m=>`<span>${esc(m)}</span>`).join('');
+const dz=wa('Olá! Quero desapegar no Reuse Tuti Fruti. Vou enviar as fotos (frente, costas e etiqueta), a marca, o tamanho e o valor da peça.');
+['ctaDesapegar','ctaDesapegar2'].forEach(id=>{const a=document.getElementById(id);a.href=dz;a.target='_blank';a.rel='noopener'});
+const v=document.getElementById('valor');
+const calc=()=>{const n=Math.max(0,parseFloat(v.value)||0),f=Math.round(n*10)/100;o1.textContent=brl(n);o2.textContent=brl(n-f);o3.textContent=brl(f)};
+v.addEventListener('input',calc);calc();
+}
+</script>
+
+</body></html>
