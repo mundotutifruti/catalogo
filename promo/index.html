@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquida Tuti Fruti</title>
+<meta name="claude:search" content="Página de liquidação da loja infantil Tuti Fruti, com visual de promoção em magenta e amarelo. A cliente escolhe menina ou menino e o tamanho, e vê as peças com preço original riscado, 50% de desconto à vista e 40% em 3x. Cada peça tem botão para pedir pelo WhatsApp das consultoras.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mag:#A4036F;--mag2:#7d0255;--yel:#FEC601;--ink:#2b2f27;--mut:#6f7469;--bg:#fff7fb;--line:#f1dde8;--wa:#111111}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--mag);color:#fff;text-align:center;padding:26px 16px 30px}
+.hero::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0 10deg,transparent 10deg 20deg);animation:gira 60s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.hero>*{position:relative}
+.logo{font-weight:900;letter-spacing:.02em;font-size:15px;opacity:.95}
+.liq{display:inline-block;margin-top:12px;background:#fff;color:var(--mag);font:28px/1 Anton,Impact,sans-serif;letter-spacing:.06em;padding:8px 18px 6px;border-radius:6px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--yel)}
+.big{font:clamp(84px,26vw,150px)/.9 Anton,Impact,sans-serif;color:var(--yel);margin-top:14px;text-shadow:5px 5px 0 var(--mag2)}
+.big small{font-size:.42em;color:#fff;text-shadow:none;display:block;letter-spacing:.04em;margin-top:6px}
+.ou{margin:14px auto 0;display:inline-flex;align-items:center;gap:10px;background:var(--yel);color:var(--ink);border-radius:999px;padding:8px 16px 8px 8px;font-weight:900;font-size:16px}
+.ou b{background:var(--mag);color:#fff;border-radius:999px;padding:4px 10px;font:20px/1.1 Anton,Impact,sans-serif;letter-spacing:.03em}
+.sub{margin-top:12px;font-size:14px;opacity:.9}
+</style>
+<header class="hero">
+  <div class="logo">TUTI FRUTI</div>
+  <div class="liq">LIQUIDA</div>
+  <div class="big">50% OFF<small>À VISTA</small></div>
+  <div class="ou"><b>40% OFF</b> em até 3x</div>
+  <div class="sub">Peças selecionadas · enquanto durar o estoque</div>
+</header>
+
+<style>
+.ctl{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--yel);box-shadow:0 4px 14px rgba(164,3,111,.08)}
+.gen{display:flex;gap:8px;padding:10px 12px 6px;max-width:1240px;margin:0 auto}
+.gen button{flex:1;border:2px solid var(--mag);background:#fff;color:var(--mag);border-radius:12px;padding:9px 6px;font-weight:900;font-size:16px;min-height:44px}
+.gen button.on{background:var(--mag);color:#fff}
+.row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:6px 12px;max-width:1240px;margin:0 auto}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;min-height:38px;white-space:nowrap}
+.chip.on{background:var(--yel);border-color:var(--yel)}
+.chip small{font-weight:700;color:var(--mut);margin-left:4px}
+.cats .chip{font-size:13px;padding:5px 11px;min-height:34px}
+.cats .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.cats .chip.on small{color:#ddd}
+</style>
+<nav class="ctl">
+  <div class="gen" id="gen"></div>
+  <div class="row" id="tams"></div>
+  <div class="row cats" id="cats"></div>
+</nav>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:14px 12px 40px}
+.info{font-weight:800;font-size:15px;margin:2px 2px 12px}
+.info span{color:var(--mag)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pick button{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center;min-height:84px}
+.pick button b{display:block;font:26px/1.1 Anton,Impact,sans-serif;color:var(--mag);letter-spacing:.02em}
+.pick button span{font-size:13px;color:var(--mut);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.ph{position:relative;aspect-ratio:1/1;background:#f6eef2}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+.ph img.ok{opacity:1}
+.tag{position:absolute;top:16px;left:-40px;width:150px;text-align:center;transform:rotate(-35deg);background:var(--yel);color:var(--mag);font:17px/1 Anton,Impact,sans-serif;letter-spacing:.04em;padding:5px 0 4px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.bd{padding:10px 10px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.mk{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:800;min-height:14px}
+.nm{font-size:14px;font-weight:800;line-height:1.25}
+.cd{font-size:12px;color:var(--mut)}
+.de{font-size:13px;color:var(--mut);text-decoration:line-through;margin-top:6px}
+.av{font:28px/1.05 Anton,Impact,sans-serif;color:var(--mag);letter-spacing:.01em}
+.av small{font:800 12px Nunito,sans-serif;color:var(--ink);margin-left:3px}
+.pz{font-size:13px;line-height:1.3;font-weight:700}
+.pz b{font-weight:900;background:var(--yel);padding:0 4px;border-radius:4px}
+.go{margin-top:auto;padding-top:10px}
+.go button{width:100%;border:0;border-radius:12px;background:var(--wa);color:#fff;font-weight:900;font-size:15px;min-height:44px}
+.vazio{text-align:center;color:var(--mut);padding:40px 10px;font-weight:700}
+</style>
+<main>
+  <div class="info" id="info"></div>
+  <div id="res"></div>
+</main>
+
+<style>
+footer{background:var(--mag);color:#fff;text-align:center;padding:22px 16px 28px;font-size:13px;line-height:1.6}
+footer b{color:var(--yel)}
+.ov{position:fixed;inset:0;background:rgba(43,47,39,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.sh{background:#fff;width:100%;max-width:460px;border-radius:20px 20px 0 0;padding:18px 16px 22px;border-top:5px solid var(--yel)}
+.sh h3{font:22px/1.1 Anton,Impact,sans-serif;color:var(--mag);letter-spacing:.02em}
+.sh p{font-size:14px;color:var(--mut);margin:4px 0 10px;font-weight:700}
+.sh a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;background:var(--wa);color:#fff;font-weight:900;border-radius:12px;margin-top:8px}
+.sh .x{display:block;width:100%;margin-top:8px;background:none;border:0;color:var(--mut);font-weight:800;min-height:44px}
+</style>
+<footer>
+  <b>50% OFF</b> no pagamento à vista · <b>40% OFF</b> no parcelado em até 3x<br>
+  Promoção válida para as peças desta página, enquanto durar o estoque.<br>
+  <span id="upd"></span>
+</footer>
+<div class="ov" id="ov"><div class="sh" role="dialog" aria-modal="true">
+  <h3>Fale com uma consultora</h3><p id="shp"></p><div id="sha"></div>
+  <button class="x" id="fx">Cancelar</button>
+</div></div>
+
+<script></script>
+<script>
+{
+const CONSULTORAS=[
+  {nome:"Consultora Zaira",saud:"Zaira",num:"5564999510732"},
+  {nome:"Consultora Thaís / Simone",saud:"",num:"5564996253395"},
+  {nome:"Plantão",saud:"",num:"5564999885621"}
+];
+const AV=0.50, PZ=0.40, PARC=3;
+const CATS=["Conjuntos","Vestidos e saias","Blusas e camisetas","Shorts, bermudas e calças","Macacões e bodies","Pijamas","Moda praia"];
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r2=v=>Math.round(v*100)/100;
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function sizeKey(s){const t=s.toLowerCase();let m;
+  if(t==="rn")return[0,0];
+  if(m=t.match(/^(\d+)(?:-(\d+))? mes/))return[1,+m[1]];
+  if(m=t.match(/^(\d+) ano/))return[2,+m[1]];
+  const L=["pp","p","m","g","gg"];if(L.includes(t))return[3,L.indexOf(t)];
+  if(/^\d+$/.test(t))return[4,+t];return[5,0]}
+const cmpS=(a,b)=>{const x=sizeKey(a),y=sizeKey(b);return x[0]-y[0]||x[1]-y[1]};
+
+let ALL=[],gen="Menina",tam="",cat="";
+const IMG=window.IMG_INLINE||{},BK={};
+function bucket(k){if(!BK[k])BK[k]=fetch(`../b/${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>Object.assign(IMG,m)).catch(()=>{delete BK[k]});return BK[k]}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const im=e.target;io.unobserve(im);
+  const set=()=>{if(IMG[im.dataset.i]){im.src=IMG[im.dataset.i];im.onload=()=>im.classList.add("ok");if(im.complete)im.classList.add("ok")}};
+  if(IMG[im.dataset.i])set();else bucket(im.dataset.k).then(set)}),{rootMargin:"400px"});
+
+const doGen=p=>p.g===gen||p.g==="Unissex";
+function tamanhos(){const c={};ALL.filter(doGen).forEach(p=>Object.keys(p.t).forEach(s=>c[s]=(c[s]||0)+1));return Object.entries(c).sort((a,b)=>cmpS(a[0],b[0]))}
+
+function draw(){
+  $("gen").innerHTML=["Menina","Menino"].map(g=>`<button class="${g===gen?"on":""}" data-g="${g}">${g==="Menina"?"Menina":"Menino"}</button>`).join("");
+  const T=tamanhos();
+  $("tams").innerHTML=T.map(([s,n])=>`<button class="chip${s===tam?" on":""}" data-s="${esc(s)}">${esc(s)}<small>${n}</small></button>`).join("");
+  const base=ALL.filter(p=>doGen(p)&&tam&&p.t[tam]);
+  const nc={};base.forEach(p=>nc[p.c]=(nc[p.c]||0)+1);
+  $("cats").style.display=tam?"":"none";
+  $("cats").innerHTML=tam?[["","Tudo",base.length],...CATS.filter(c=>nc[c]).map(c=>[c,c,nc[c]])].map(([k,t,n])=>`<button class="chip${k===cat?" on":""}" data-c="${esc(k)}">${esc(t)}<small>${n}</small></button>`).join(""):"";
+  if(!tam){
+    $("info").innerHTML=`Escolha o tamanho <span>${gen==="Menina"?"de menina":"de menino"}</span>:`;
+    $("res").innerHTML=`<div class="pick">${T.map(([s,n])=>`<button data-s="${esc(s)}"><b>${esc(s)}</b><span>${n} ${n===1?"peça":"peças"}</span></button>`).join("")}</div>`;
+  }else{
+    const v=base.filter(p=>!cat||p.c===cat).sort((a,b)=>CATS.indexOf(a.c)-CATS.indexOf(b.c)||a.t[tam][0]-b.t[tam][0]||a.n.localeCompare(b.n,"pt"));
+    $("info").innerHTML=`${v.length} ${v.length===1?"peça":"peças"} · <span>${gen} ${esc(tam)}</span>`;
+    $("res").innerHTML=v.length?`<div class="grid">${v.map(p=>{const pr=p.t[tam][0];return`
+      <div class="card">
+        <div class="ph"><img data-i="${esc(p.i)}" data-k="${esc(p.k)}" alt="${esc(p.n)}"><span class="tag">-50%</span></div>
+        <div class="bd">
+          <div class="mk">${esc(p.b)}</div>
+          <div class="nm">${esc(p.n)}</div>
+          <div class="cd">Cód. ${esc(p.cod)} · Tam. ${esc(tam)}</div>
+          <div class="de">De ${brl(pr)}</div>
+          <div class="av">${brl(r2(pr*(1-AV)))}<small>à vista</small></div>
+          <div class="pz">ou <b>3x de ${brl(r2(pr*(1-PZ)/PARC))}</b></div>
+          <div class="go"><button data-q="${esc(p.i)}">Quero esta peça</button></div>
+        </div>
+      </div>`}).join("")}</div>`:`<div class="vazio">Nenhuma peça nesse filtro.</div>`;
+    document.querySelectorAll(".ph img").forEach(im=>io.observe(im));
+    const on=document.querySelector("#tams .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+  }
+}
+function setHash(){const h=slug(gen)+(tam?"-"+slug(tam):"");if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h)}
+function readHash(){const h=location.hash.slice(1);if(!h)return;const g=h.startsWith("menino")?"Menino":h.startsWith("menina")?"Menina":null;if(!g)return;gen=g;
+  const rest=h.slice(g.length+1);tam="";cat="";if(rest){const f=tamanhos().find(([s])=>slug(s)===rest);if(f)tam=f[0]}}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.g){gen=b.dataset.g;tam="";cat="";setHash();draw();return}
+  if(b.dataset.s!==undefined){tam=b.dataset.s;cat="";setHash();draw();window.scrollTo({top:$("gen").closest("nav").offsetTop,behavior:"smooth"});return}
+  if(b.dataset.c!==undefined){cat=b.dataset.c;draw();return}
+  if(b.dataset.q){quero(b.dataset.q);return}
+  if(b.id==="fx")fechar();
+});
+function quero(id){
+  const p=ALL.find(y=>y.i===id),pr=p.t[tam][0],av=r2(pr*(1-AV)),pc=r2(pr*(1-PZ)/PARC);
+  $("shp").textContent=p.n+" · Tam. "+tam;
+  $("sha").innerHTML=CONSULTORAS.map(c=>{
+    const msg=`Olá${c.saud?" "+c.saud:""}! Quero esta peça da Liquida Tuti Fruti:\n${p.n}\nCód. ${p.cod} · Tamanho ${tam}\nÀ vista: ${brl(av)} ou 3x de ${brl(pc)}`;
+    return `<a target="_blank" rel="noopener" href="https://wa.me/${c.num}?text=${encodeURIComponent(msg)}">${esc(c.nome)}</a>`}).join("");
+  $("ov").classList.add("on");
+}
+function fechar(){$("ov").classList.remove("on")}
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov")fechar()});
+addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
+addEventListener("hashchange",()=>{readHash();draw()});
+
+const start=d=>{ALL=d;readHash();draw()};
+if(window.PROMO_INLINE)start(window.PROMO_INLINE);
+else{
+  fetch("../promo.json").then(r=>r.json()).then(start).catch(()=>{$("res").innerHTML='<div class="vazio">Não foi possível carregar as peças. Tente de novo em instantes.</div>'});
+  fetch("../meta.json").then(r=>r.ok?r.json():null).then(m=>{if(m&&m.atualizado)$("upd").textContent="Estoque atualizado em "+m.atualizado}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
